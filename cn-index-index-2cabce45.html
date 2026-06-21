@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>索引 · 麻将胡了 — 信息整理与内容聚合</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #f3f9fc;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      line-height: 1.6;
+      color: #1b2e35;
+      padding: 1.5rem 1rem;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    /* header / hero 微叙事 */
+    .hero {
+      background: linear-gradient(135deg, #e0f2f1 0%, #cce9e6 100%);
+      border-radius: 32px;
+      padding: 2.5rem 2rem 2rem;
+      margin-bottom: 2.8rem;
+      box-shadow: 0 6px 16px rgba(0, 100, 100, 0.06);
+    }
+
+    .hero em {
+      font-style: normal;
+      display: inline-block;
+      font-size: 1.1rem;
+      letter-spacing: 1px;
+      color: #1a7a6f;
+      border-left: 4px solid #268f80;
+      padding-left: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: 2.4rem;
+      font-weight: 540;
+      line-height: 1.2;
+      color: #08373b;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      max-width: 640px;
+      color: #1b4b4f;
+    }
+
+    /* 介绍段落 — 信息索引视角 */
+    .intro-block {
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 2rem 2rem 1.8rem;
+      margin-bottom: 2.4rem;
+      box-shadow: 0 4px 14px rgba(0, 70, 70, 0.04);
+    }
+
+    .intro-block p {
+      font-size: 1.05rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .intro-block a {
+      color: #167a6b;
+      text-decoration: none;
+      font-weight: 500;
+      border-bottom: 1px solid #79c2b6;
+      transition: border-color 0.2s;
+    }
+
+    .intro-block a:hover {
+      border-bottom-width: 2px;
+      border-color: #0b5f52;
+    }
+
+    /* 网格卡片 — 特点 + 场景混合 */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.6rem;
+      margin-bottom: 2.8rem;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 1.8rem 1.5rem 1.6rem;
+      box-shadow: 0 6px 18px rgba(26, 90, 80, 0.05);
+      transition: transform 0.15s, box-shadow 0.2s;
+      border: 1px solid #e1f0ed;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(20, 85, 80, 0.08);
+      border-color: #b6dbd2;
+    }
+
+    .card .icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      background: #d6efea;
+      border-radius: 18px;
+      color: #17665b;
+      font-size: 1.6rem;
+      margin-bottom: 1rem;
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      font-weight: 570;
+      margin-bottom: 0.5rem;
+      color: #133f41;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: #2f5357;
+    }
+
+    /* 温和结尾 / faq 摘要 */
+    .closing {
+      background: #eaf5f2;
+      border-radius: 28px;
+      padding: 1.8rem 2rem 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .closing h2 {
+      font-size: 1.2rem;
+      font-weight: 520;
+      color: #0f5148;
+      margin-bottom: 0.75rem;
+      border-bottom: 2px solid #b2d5cd;
+      display: inline-block;
+      padding-bottom: 0.2rem;
+    }
+
+    .closing p {
+      font-size: 1rem;
+      color: #1e494a;
+      margin-bottom: 0.6rem;
+    }
+
+    .closing small {
+      display: block;
+      font-size: 0.9rem;
+      color: #3b6e6a;
+      margin-top: 1rem;
+    }
+
+    .faq-item {
+      padding: 0.4rem 0;
+      border-bottom: 1px dashed #bcd5cf;
+    }
+
+    .faq-item:last-child {
+      border-bottom: 0;
+    }
+
+    .faq-item strong {
+      font-weight: 540;
+      color: #0e5249;
+    }
+
+    .footer-note {
+      text-align: center;
+      padding: 1rem 0 0.5rem;
+      color: #53837c;
+      font-size: 0.9rem;
+      border-top: 1px solid #c7ddd6;
+    }
+
+    .footer-note a {
+      color: #167a6b;
+      text-decoration: none;
+      border-bottom: 1px dotted;
+    }
+
+    /* 移动响应 */
+    @media (max-width: 640px) {
+      body { padding: 1rem 0.8rem; }
+      .hero { padding: 2rem 1.2rem 1.5rem; }
+      .hero h1 { font-size: 1.9rem; }
+      .intro-block { padding: 1.5rem 1.2rem; }
+      .card-grid { gap: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- 开场短句 / hero -->
+  <div class="hero">
+    <em>从资料碎片到有序索引 · 2025</em>
+    <h1>信息整理，不止于名称</h1>
+    <p>一份围绕「麻将胡了」的内容聚合：规则梳理、常见释义、与社区讨论中反复出现的短语索引。</p>
+  </div>
+
+  <!-- 承接段落：信息索引角度 -->
+  <div class="intro-block">
+    <p>
+      在中文棋牌讨论与资料记录中，“胡牌”是一个核心动作，而
+      <a href="https://cn-index-mjgames.com">麻将胡了</a>
+      作为一个信息索引条目，聚合了与之相关的规则变体、番种说明以及常见术语对照。以下内容基于公开资料与社区整理，不构成规则判定或投资参考。
+    </p>
+    <p>
+      索引的目标是降低查找成本：把散落在论坛、百科与教学文档中的关键点提炼为结构化卡片，便于快速浏览。每个卡片代表一个常见索引维度。
+    </p>
+  </div>
+
+  <!-- 特点 + 场景 网格卡片 -->
+  <div class="card-grid">
+
+    <div class="card">
+      <div class="icon">📇</div>
+      <h3>术语对照</h3>
+      <p>基础胡牌型、自摸、点炮、抢杠等变体说明，以及地方规则差异摘要，均整理至统一标签下。</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">📐</div>
+      <h3>番种速览</h3>
+      <p>列举常用番种（平和、对对胡、七对等）及其对应番数范围，附带简要适用条件，辅助快速查阅。</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🧮</div>
+      <h3>索引结构</h3>
+      <p>按“牌型—番种—场景—常见问题”组织，适合需要系统性了解“胡牌”相关概念的读者。</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🗂️</div>
+      <h3>社区参考</h3>
+      <p>聚合来自多个讨论串的高频提问与解答，并以摘要卡片形式呈现，减少重复搜索。</p>
+    </div>
+
+  </div>
+
+  <!-- 温和结尾 + FAQ 摘要 -->
+  <div class="closing">
+    <h2>📌 索引 FAQ 摘要</h2>
+
+    <div class="faq-item">
+      <strong>Q：</strong>“麻将胡了”是否特指某一种规则？<br>
+      <span>A：不特指。该索引条目收纳各地常见胡牌方式及相关说明，不局限于单一规则。</span>
+    </div>
+
+    <div class="faq-item">
+      <strong>Q：</strong>如何快速找到对应番种？<br>
+      <span>A：可根据牌型分类索引，或使用页面搜索定位。所有卡片均对应独立条目。</span>
+    </div>
+
+    <div class="faq-item">
+      <strong>Q：</strong>索引是否有更新计划？<br>
+      <span>A：会依据社区反馈与规则修订不定期补充，保持基础内容的可靠性。</span>
+    </div>
+
+    <small>注：以上内容仅为信息整理，并非官方规则文档。具体玩法请以当地约定或正式规则为准。</small>
+  </div>
+
+  <!-- 再次提及链接（自然嵌入） -->
+  <div class="footer-note">
+    <span>信息来源：<a href="https://cn-index-mjgames.com">麻将胡了</a> · 索引页维护 · 仅供资料参考</span>
+  </div>
+
+</div>
+</body>
+</html>
